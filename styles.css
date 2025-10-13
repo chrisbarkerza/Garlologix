@@ -88,6 +88,25 @@ body {
 .bullets { margin: 0; padding-left: 18px; color: var(--text); }
 .bullets li { margin: 6px 0; }
 
+/* Tabs (Who We Serve) */
+.tabs { margin-top: 10px; }
+.tablist { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tab {
+  appearance: none; background: transparent; color: var(--muted); border: 1px solid transparent;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 600;
+}
+.tab[aria-selected="true"] { color: var(--text); background: #121826; border-color: var(--line); }
+.tab:focus-visible { outline: 2px solid color-mix(in oklab, var(--brand-2), white 20%); outline-offset: 2px; }
+.tab-icon { width: 18px; height: 18px; display: inline-grid; place-items: center; margin-right: 6px; color: var(--accent); }
+
+.tab-panels { padding-top: 14px; }
+.tabpanel { }
+.panel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.panel-card { background: var(--panel); border: 1px solid var(--line); padding: 18px; border-radius: 14px; min-height: 140px; }
+.panel-card h3 { margin: 6px 0 6px; font-size: 18px; }
+.panel-card p { color: var(--muted); margin: 0; }
+.panel-icon { width: 28px; height: 28px; color: var(--accent); }
+
 /* Metrics */
 .metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .metric { background: var(--panel); border: 1px solid var(--line); padding: 22px; border-radius: 18px; min-height: 160px; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -140,6 +159,7 @@ img.avatar { display: block; width: 64px; height: 64px; object-fit: cover; backg
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
+  .panel-grid { grid-template-columns: 1fr; }
   .metric-cards { grid-template-columns: 1fr; }
   .grid.two { grid-template-columns: 1fr; }
   .leaders { grid-template-columns: 1fr; }

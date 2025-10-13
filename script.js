@@ -57,4 +57,49 @@
 
     counters.forEach((el) => io.observe(el));
   }
+
+  // Accessible Tabs for Who We Serve
+  const tabContainers = document.querySelectorAll('[data-tabs]');
+  tabContainers.forEach((tabsRoot) => {
+    const tablist = tabsRoot.querySelector('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+
+    function activate(index, focus = true) {
+      tabs.forEach((t, i) => {
+        const selected = i === index;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        const panel = panels[i];
+        if (panel) panel.hidden = !selected;
+        if (selected && focus) t.focus();
+      });
+    }
+
+    // Initial state
+    let current = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    if (current < 0) current = 0; // fallback
+    activate(current, false);
+
+    // Click
+    tabs.forEach((t, i) => t.addEventListener('click', () => { current = i; activate(i, false); }));
+
+    // Keyboard nav
+    tablist.addEventListener('keydown', (e) => {
+      const key = e.key;
+      if (key === 'ArrowRight' || key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = key === 'ArrowRight' ? 1 : -1;
+        current = (current + dir + tabs.length) % tabs.length;
+        activate(current);
+      } else if (key === 'Home') {
+        e.preventDefault(); current = 0; activate(current);
+      } else if (key === 'End') {
+        e.preventDefault(); current = tabs.length - 1; activate(current);
+      } else if (key === 'Enter' || key === ' ') {
+        e.preventDefault(); activate(current);
+      }
+    });
+  });
 })();
