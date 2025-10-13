@@ -94,7 +94,8 @@ body {
 /* Leaders */
 .leaders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
 .leader { background: var(--panel); border: 1px solid var(--line); padding: 18px; border-radius: 14px; }
-.avatar { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); color: #0a0c11; font-weight: 800; display: grid; place-items: center; }
+.avatar { width: 64px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, var(--brand-1), var(--brand-3)); color: #0a0c11; font-weight: 800; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); }
+img.avatar { display: block; width: 64px; height: 64px; object-fit: cover; background: #0a0c11; }
 .checks { margin: 12px 0 0; padding-left: 18px; }
 .checks li::marker { content: "✔ "; color: var(--ok); }
 
@@ -127,4 +128,3 @@ body {
   .site-nav { position: absolute; inset: 64px 0 auto 0; background: #0c1018; border-bottom: 1px solid var(--line); display: none; flex-direction: column; padding: 8px; }
   .site-nav.open { display: flex; }
 }
-
