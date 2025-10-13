@@ -89,23 +89,120 @@ body {
 .bullets li { margin: 6px 0; }
 
 /* Tabs (Who We Serve) */
-.tabs { margin-top: 10px; }
-.tablist { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tabs { margin-top: 20px; }
+.tablist { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .tab {
-  appearance: none; background: transparent; color: var(--muted); border: 1px solid transparent;
-  padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 600;
+  appearance: none; background: #121826; color: var(--muted); border: 1px solid var(--line);
+  padding: 12px 18px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px;
+  transition: all 0.2s ease;
 }
-.tab[aria-selected="true"] { color: var(--text); background: #121826; border-color: var(--line); }
+.tab:hover { background: #171c29; border-color: color-mix(in oklab, var(--brand-2), var(--line) 40%); }
+.tab[aria-selected="true"] {
+  color: var(--text);
+  background: var(--panel);
+  border-color: color-mix(in oklab, var(--brand-2), var(--line) 60%);
+}
 .tab:focus-visible { outline: 2px solid color-mix(in oklab, var(--brand-2), white 20%); outline-offset: 2px; }
-.tab-icon { width: 18px; height: 18px; display: inline-grid; place-items: center; margin-right: 6px; color: var(--accent); }
 
-.tab-panels { padding-top: 14px; }
-.tabpanel { }
-.panel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.panel-card { background: var(--panel); border: 1px solid var(--line); padding: 18px; border-radius: 14px; min-height: 140px; }
-.panel-card h3 { margin: 6px 0 6px; font-size: 18px; }
-.panel-card p { color: var(--muted); margin: 0; }
-.panel-icon { width: 28px; height: 28px; color: var(--accent); }
+.tab-panels { }
+.tabpanel { min-height: 400px; }
+
+/* Panel split layout */
+.panel-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px;
+  min-height: 420px;
+}
+
+.panel-left { display: flex; flex-direction: column; gap: 18px; }
+.panel-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: color-mix(in oklab, var(--bg), transparent 40%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative;
+}
+
+/* Benefit items with icons */
+.benefit-item { display: flex; gap: 14px; align-items: flex-start; }
+.benefit-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--brand-2), transparent 90%);
+  border-radius: 10px;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+}
+.benefit-icon svg { width: 100%; height: 100%; }
+.benefit-text h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+.benefit-text p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Gear icon in testimonial panel */
+.panel-gear-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  color: color-mix(in oklab, var(--accent), transparent 60%);
+  opacity: 0.4;
+}
+
+/* Testimonial styling */
+.testimonial {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.testimonial p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  font-style: italic;
+  margin: 0;
+  font-weight: 400;
+}
+
+.attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.attribution strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.attribution span {
+  font-size: 14px;
+  color: var(--muted);
+}
 
 /* Metrics */
 .metric-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -159,10 +256,13 @@ img.avatar { display: block; width: 64px; height: 64px; object-fit: cover; backg
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
-  .panel-grid { grid-template-columns: 1fr; }
+  .panel-split { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
   .metric-cards { grid-template-columns: 1fr; }
   .grid.two { grid-template-columns: 1fr; }
   .leaders { grid-template-columns: 1fr; }
+  .tablist { gap: 6px; }
+  .tab { padding: 10px 14px; font-size: 13px; }
+  .testimonial p { font-size: 16px; }
 }
 
 @media (max-width: 720px) {
